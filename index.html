@@ -4056,32 +4056,63 @@ function rotatePageImg(btn) {
   img.style.transform = deg ? `rotate(${deg}deg)` : "";
 }
 
-function renderPreloadedPages(item, startPageNum) {
+function renderPreLoadedPages(item, startPageNum) {
   const token = ++activePdfToken;
   const stage = document.getElementById("pdfPagesStage");
   const badge = document.getElementById("pdfPageInfoBadge");
-  const srcs = getPreloadedPageSources(item);
-  badge.textContent = `✓ ${srcs.length} Pages Pre-loaded • ${item.sizeLabel}`;
-
+  if (!stage) return;
+  if (item && item.id === "pdf-math1-odd" && Number(item.pages) === 21) {
+    const total = 21;
+    const pdfUrl = (window.VSSUT_PYQ_BASE || "./pyqs/") + item.relPath;
+    const maxW = Math.round(780 * (typeof activePdfZoom === "number" ? activePdfZoom : 1));
+    if (badge) badge.textContent = "All 21 Pages (30M Mid Sem & 50M End Sem) • " + item.sizeLabel;
+    stage.innerHTML = Array.from({ length: total }, (_, i) => {
+      const n = i + 1;
+      const tag = (n === 2 || n === 3) ? "Mid Sem (30 Marks)" : (n >= 4 ? "End Sem (50 Marks)" : "Page 1");
+      return `<div class="pdf-page-card" id="pyq-page-${n}" style="max-width:${maxW}px"><div class="pdf-page-head"><span>Page ${n} / ${total} • ${tag}</span><button type="button" class="mini-act" style="padding:3px 8px;font-size:10.5px" onclick="rotatePageImg(this)">↻ Rotate</button></div><div class="pdf-page-canvas-wrap" id="math1-pdf-page-${n}"><iframe src="${pdfUrl}#page=${n}&view=FitH" style="width:100%;min-height:680px;border:0;background:#fff"></iframe></div></div>`;
+    }).join("");
+    if (startPageNum > 1) {
+      const t = document.getElementById("pyq-page-" + startPageNum);
+      if (t) setTimeout(() => t.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+    } else stage.scrollTop = 0;
+    (async () => {
+      try {
+        if (!window.pdfjsLib) {
+          await new Promise((res, rej) => {
+            const s = document.createElement("script");
+            s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+            s.onload = res; s.onerror = rej; document.head.appendChild(s);
+          });
+        }
+        if (token !== activePdfToken) return;
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        const doc = await window.pdfjsLib.getDocument(pdfUrl).promise;
+        for (let n = 1; n <= Math.min(total, doc.numPages || total); n++) {
+          if (token !== activePdfToken) return;
+          const pg = await doc.getPage(n);
+          const vp = pg.getViewport({ scale: 1.5 });
+          const cv = document.createElement("canvas");
+          cv.width = vp.width; cv.height = vp.height;
+          await pg.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise;
+          if (token !== activePdfToken) return;
+          const w = document.getElementById("math1-pdf-page-" + n);
+          if (w) { w.innerHTML = ""; w.appendChild(cv); }
+        }
+      } catch (_) {}
+    })();
+    return;
+  }
+  const srcs = getPreloadedPagesSources(item);
+  if (badge) badge.textContent = `${srcs.length} Pages Pre-loaded • ${item.sizeLabel}`;
   stage.innerHTML = srcs.map((src, idx) => {
-    const num = idx + 1;
-    return `
-      <div class="pdf-page-card" id="pyq-page-${num}" style="max-width:${Math.round(780 * activePdfZoom)}px">
-        <div class="pdf-page-head">
-          <span>Page ${num} / ${srcs.length} • ${esc(item.semLabel)}</span>
-          <button type="button" class="mini-act" style="padding:3px 8px;font-size:10.5px" onclick="rotatePageImg(this)">↻ Rotate</button>
-        </div>
-        <div class="pdf-page-canvas-wrap">
-          <img class="pdf-page-img" src="${src}" loading="eager" decoding="async" alt="${esc(item.title)} — Page ${num}" onerror="this.outerHTML='<div style=&quot;padding:24px;text-align:center;color:#9ed4ff;font-size:13px&quot;>Page image could not load. Tap <b>Download PDF</b> above to view offline.</div>'">
-        </div>
-      </div>
-    `;
+    const n = idx + 1;
+    return `<div class="pdf-page-card" id="pyq-page-${n}" style="max-width:${Math.round(780 * activePdfZoom)}px"><div class="pdf-page-head"><span>Page ${n} / ${srcs.length} • ${esc(item.semLabel)}</span><button type="button" class="mini-act" style="padding:3px 8px;font-size:10.5px" onclick="rotatePageImg(this)">↻ Rotate</button></div><div class="pdf-page-canvas-wrap"><img class="pdf-page-img" src="${src}" loading="eager" decoding="async" alt="${esc(item.title)} - Page ${n}" onerror="this.outerHTML='<div style=\\'padding:24px;text-align:center;color:#9ed4ff;font-size:13px\\'>Page image could not load. Tap <b>Download PDF</b> above to view offline.</div>'"></div></div>`;
   }).join("");
-
   if (startPageNum > 1) {
-    const target = document.getElementById("pyq-page-" + startPageNum);
-    if (target) setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
-  } else {
+    const t = document.getElementById("pyq-page-" + startPageNum);
+    if (t) setTimeout(() => t.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+  } else stage.scrollTop = 0;
+}
     stage.scrollTop = 0;
   }
 }
