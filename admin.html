@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VSSUTHAND Admin — Private PYQ Uploader</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#02040a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+  :root {
+    --bg: #02040a;
+    --card: rgba(12, 22, 42, 0.78);
+    --border: rgba(92, 184, 255, 0.24);
+    --cyan: #00d9ff;
+    --blue: #146ef5;
+    --text: #eaf4ff;
+    --muted: #8fb2d6;
+    --danger: #ff4d6d;
+    --ok: #2ee59d;
+    --disp: "Space Grotesk", system-ui, sans-serif;
+    --body: "Inter", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 20% 0%, #0b1e3f 0%, #02040a 60%);
+    color: var(--text);
+    font-family: var(--body);
+    padding: 18px 14px 48px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .top {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 18px;
+  }
+  .brand { font: 700 22px var(--disp); letter-spacing: 0.4px; }
+  .brand span { color: var(--cyan); }
+  .badge {
+    font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+    background: rgba(0, 217, 255, 0.12); border: 1px solid var(--border); color: var(--cyan);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 16px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+  }
+  h2 { margin: 0 0 12px; font: 700 16px var(--disp); color: #dff5ff; display: flex; align-items: center; gap: 8px; }
+  label { display: block; font-size: 12.5px; color: var(--muted); margin: 10px 0 5px; font-weight: 500; }
+  input, select {
+    width: 100%; padding: 11px 12px; border-radius: 11px;
+    border: 1px solid rgba(110, 190, 255, 0.25);
+    background: rgba(4, 10, 24, 0.85); color: var(--text);
+    font: 500 14px var(--body); outline: none;
+  }
+  input:focus, select:focus { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(0,217,255,0.18); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  button {
+    cursor: pointer; border: none; border-radius: 11px; padding: 11px 16px;
+    font: 600 14px var(--body); transition: transform 0.12s ease, opacity 0.15s;
+  }
+  button:active { transform: scale(0.98); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    color: #02101f; flex: 1;
+  }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border); color: var(--text);
+  }
+  .btn-danger {
+    background: rgba(255, 77, 109, 0.14);
+    border: 1px solid rgba(255, 77, 109, 0.4); color: #ff8fa3;
+    padding: 7px 11px; font-size: 12px;
+  }
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+  .tab {
+    flex: 1; text-align: center; padding: 10px; border-radius: 11px;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    color: var(--muted); font-weight: 600; font-size: 13.5px; cursor: pointer;
+  }
+  .tab.active {
+    background: rgba(0, 217, 255, 0.15); border-color: var(--cyan); color: #fff;
+  }
+  .drop {
+    border: 1.5px dashed rgba(0, 217, 255, 0.45); border-radius: 14px;
+    padding: 18px; text-align: center; background: rgba(0, 217, 255, 0.04);
+    margin-top: 8px;
+  }
+  .drop input[type="file"] { background: transparent; border: none; padding: 6px 0; }
+  .status {
+    margin-top: 12px; padding: 11px 13px; border-radius: 11px;
+    background: rgba(0, 0, 0, 0.42); border: 1px solid rgba(110, 190, 255, 0.18);
+    font-size: 12.5px; line-height: 1.55; color: #cde6ff;
+    white-space: pre-wrap; max-height: 220px; overflow-y: auto; display: none;
+  }
+  .bar-wrap {
+    height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08);
+    overflow: hidden; margin-top: 10px; display: none;
+  }
+  .bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--cyan)); transition: width 0.2s; }
+  .list-item {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 12px;
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(110,190,255,0.14);
+    margin-bottom: 8px;
+  }
+  .list-item strong { display: block; font-size: 13.5px; color: #fff; }
+  .list-item small { color: var(--muted); font-size: 11.5px; }
+  .ok-text { color: var(--ok); }
+  .err-text { color: #ff8fa3; }
+  .hint { font-size: 11.5px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">VSSUT<span>HAND</span> Admin</div>
+    <span class="badge" id="authBadge">🔒 Locked</span>
+  </div>
+
+  <!-- 1. GITHUB AUTH -->
+  <div class="card">
+    <h2>1. Admin Access (Saved Only on Your Phone)</h2>
+    <div class="grid2">
+      <div>
+        <label>GitHub Username / Owner</label>
+        <input id="ghOwner" value="vssuthand" placeholder="vssuthand">
+      </div>
+      <div>
+        <label>Repository Name</label>
+        <input id="ghRepo" value="Vssuthand" placeholder="Vssuthand">
+      </div>
+    </div>
+    <div class="grid2">
+      <div>
+        <label>Branch</label>
+        <input id="ghBranch" value="main" placeholder="main">
+      </div>
+      <div>
+        <label>GitHub Personal Access Token</label>
+        <input id="ghToken" type="password" placeholder="ghp_... or github_pat_...">
+      </div>
+    </div>
+    <p class="hint">Your token stays strictly in this browser's localStorage. Nobody visiting your site can upload or edit anything without it.</p>
+    <div class="row">
+      <button class="btn-primary" onclick="saveAndVerifyAuth()">Save & Verify Access</button>
+      <button class="btn-ghost" onclick="clearAuth()">Lock / Clear Token</button>
+    </div>
+    <div class="status" id="authStatus"></div>
+  </div>
+
+  <!-- 2. UPLOAD NEW PAPER -->
+  <div class="card">
+    <h2>2. Add New PYQ (PDF or Photos)</h2>
+    <div class="tabs">
+      <div class="tab active" id="tabPdf" onclick="setMode('pdf')">📄 Upload PDF</div>
+      <div class="tab" id="tabImg" onclick="setMode('img')">🖼️ Upload Images</div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <label>Subject</label>
+        <select id="subjSel">
+          <option value="math1">MA-1101 — Mathematics - I</option>
+          <option value="math2">MA-1102 — Mathematics - II</option>
+          <option value="mechanics">ME-1101 — Engineering Mechanics</option>
+          <option value="chemistry">CY-1101 — Engineering Chemistry</option>
+          <option value="physics">PH-1101 — Engineering Physics</option>
+          <option value="bee">EE-1101 — Basic Electrical Engg.</option>
+          <option value="be">EC-1101 — Basic Electronics</option>
+          <option value="cds">CS-1101 — C and Data Structures</option>
+          <option value="bce">CE-1101 — Basic Civil Engineering</option>
+          <option value="bmp">PE-1101 — Basic Manufacturing Processes</option>
+          <option value="uhv">EA-1101 — Universal Human Values - I</option>
+          <option value="etw">HS-1101 — English for Technical Writing</option>
+        </select>
+      </div>
+      <div>
+        <label>Semester</label>
+        <select id="semSel">
+          <option value="odd">Odd Sem</option>
+          <option value="even">Even Sem</option>
+          <option value="supp">Supplementary</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <label>Exam Type</label>
+        <select id="examSel">
+          <option value="mid">Mid Sem (30 Marks)</option>
+          <option value="end">End Sem (50 Marks)</option>
+          <option value="all">Both Mid & End Sem</option>
+        </select>
+      </div>
+      <div>
+        <label>Custom Label / Year (Optional)</label>
+        <input id="yearNote" placeholder="e.g. 2024-25 or Set-A">
+      </div>
+    </div>
+
+    <div class="drop" id="pdfDrop">
+      <label style="margin:0 0 6px;color:#dff5ff">Select a PDF file (auto-converts all pages to fast WebP + uploads original PDF)</label>
+      <input type="file" id="pdfFile" accept="application/pdf">
+    </div>
+
+    <div class="drop" id="imgDrop" style="display:none">
+      <label style="margin:0 0 6px;color:#dff5ff">Select 1 or more Question Paper Photos (JPG / PNG / WebP)</label>
+      <input type="file" id="imgFiles" accept="image/*" multiple>
+      <p class="hint">Tip: Select images in page order. They are automatically compressed to crisp WebP so the site never lags.</p>
+    </div>
+
+    <div class="row">
+      <button class="btn-primary" id="publishBtn" onclick="publishPyq()">🚀 Publish to Live Site</button>
+    </div>
+
+    <div class="bar-wrap" id="progWrap"><div class="bar" id="progBar"></div></div>
+    <div class="status" id="pubLog"></div>
+  </div>
+
+  <!-- 3. MANAGE EXISTING -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+      <h2 style="margin:0">3. Live Papers in pyq-data.js</h2>
+      <button class="btn-ghost" style="padding:7px 12px;font-size:12.5px" onclick="loadLiveList()">↻ Refresh</button>
+    </div>
+    <div id="liveList"><p class="hint">Verify admin access above to load and manage live papers.</p></div>
+  </div>
+</div>
+
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+let uploadMode = "pdf";
+
+function setMode(m) {
+  uploadMode = m;
+  document.getElementById("tabPdf").classList.toggle("active", m === "pdf");
+  document.getElementById("tabImg").classList.toggle("active", m === "img");
+  document.getElementById("pdfDrop").style.display = m === "pdf" ? "block" : "none";
+  document.getElementById("imgDrop").style.display = m === "img" ? "block" : "none";
+}
+
+function getCfg() {
+  return {
+    owner: document.getElementById("ghOwner").value.trim(),
+    repo: document.getElementById("ghRepo").value.trim(),
+    branch: document.getElementById("ghBranch").value.trim() || "main",
+    token: document.getElementById("ghToken").value.trim()
+  };
+}
+
+function loadSavedCfg() {
+  try {
+    const s = JSON.parse(localStorage.getItem("vssuthand_admin_cfg") || "{}");
+    if (s.owner) document.getElementById("ghOwner").value = s.owner;
+    if (s.repo) document.getElementById("ghRepo").value = s.repo;
+    if (s.branch) document.getElementById("ghBranch").value = s.branch;
+    if (s.token) {
+      document.getElementById("ghToken").value = s.token;
+      saveAndVerifyAuth(true);
+    }
+  } catch (e) {}
+}
+
+function clearAuth() {
+  localStorage.removeItem("vssuthand_admin_cfg");
+  document.getElementById("ghToken").value = "";
+  document.getElementById("authBadge").textContent = "🔒 Locked";
+  showBox("authStatus", "Token cleared from this device.");
+  document.getElementById("liveList").innerHTML = '<p class="hint">Locked.</p>';
+}
+
+function showBox(id, msg) {
+  const el = document.getElementById(id);
+  el.style.display = "block";
+  el.textContent = msg;
+  el.scrollTop = el.scrollHeight;
+}
+
+function appendLog(msg) {
+  const el = document.getElementById("pubLog");
+  el.style.display = "block";
+  el.textContent += (el.textContent ? "\n" : "") + msg;
+  el.scrollTop = el.scrollHeight;
+}
+
+function setProgress(pct) {
+  document.getElementById("progWrap").style.display = "block";
+  document.getElementById("progBar").style.width = Math.min(100, Math.max(0, pct)) + "%";
+}
+
+async function ghFetch(path, opts = {}) {
+  const { owner, repo, token } = getCfg();
+  if (!token) throw new Error("Enter your GitHub Personal Access Token first.");
+  const res = await fetch(`https://api.github.com/repos/${owner}/${repo}${path}`, {
+    ...opts,
+    headers: {
+      "Authorization": `Bearer ${token}`,
+      "Accept": "application/vnd.github+json",
+      "Content-Type": "application/json",
+      ...(opts.headers || {})
+    }
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || `GitHub API error (${res.status})`);
+  return data;
+}
+
+async function saveAndVerifyAuth(silent = false) {
+  const cfg = getCfg();
+  if (!cfg.owner || !cfg.repo || !cfg.token) {
+    if (!silent) showBox("authStatus", "Please fill Owner, Repo, and Token.");
+    return;
+  }
+  localStorage.setItem("vssuthand_admin_cfg", JSON.stringify(cfg));
+  try {
+    const info = await ghFetch("");
+    const canPush = info.permissions && info.permissions.push;
+    document.getElementById("authBadge").textContent = canPush ? "✅ Admin Unlocked" : "⚠️ Read-Only Token";
+    if (!silent) showBox("authStatus", canPush ? `Connected to ${info.full_name} (Push access confirmed)` : "Connected, but this token does not have write/Contents permission.");
+    if (canPush) loadLiveList();
+  } catch (err) {
+    document.getElementById("authBadge").textContent = "❌ Auth Failed";
+    showBox("authStatus", "Error: " + err.message);
+  }
+}
+
+async function getFileInfo(filePath) {
+  const { branch } = getCfg();
+  try {
+    return await ghFetch(`/contents/${encodeURIComponent(filePath).replace(/%2F/g, "/")}?ref=${encodeURIComponent(branch)}`);
+  } catch (e) {
+    return null;
+  }
+}
+
+async function putFile(filePath, base64Content, message) {
+  const { branch } = getCfg();
+  const existing = await getFileInfo(filePath);
+  const body = { message, content: base64Content, branch };
+  if (existing && existing.sha) body.sha = existing.sha;
+  return await ghFetch(`/contents/${encodeURIComponent(filePath).replace(/%2F/g, "/")}`, {
+    method: "PUT",
+    body: JSON.stringify(body)
+  });
+}
+
+function uint8ToBase64(u8) {
+  let bin = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < u8.length; i += chunk) {
+    bin += String.fromCharCode.apply(null, u8.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
+
+function utf8ToBase64(str) {
+  return uint8ToBase64(new TextEncoder().encode(str));
+}
+
+function base64ToUtf8(b64) {
+  const bin = atob(b64.replace(/\s/g, ""));
+  const u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(u8);
+}
+
+async function imageFileToWebpBase64(file, maxW = 720) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => {
+      const el = new Image();
+      el.onload = () => res(el);
+      el.onerror = rej;
+      el.src = url;
+    });
+    const scale = Math.min(1, maxW / img.naturalWidth);
+    const w = Math.round(img.naturalWidth * scale);
+    const h = Math.round(img.naturalHeight * scale);
+    const c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(img, 0, 0, w, h);
+    return c.toDataURL("image/webp", 0.76).split(",")[1];
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+async function pdfToWebpPages(file, maxW = 720, onPage) {
+  const buf = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+  const pages = [];
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const page = await pdf.getPage(i);
+    const vp0 = page.getViewport({ scale: 1.0 });
+    const scale = Math.max(1.0, maxW / vp0.width);
+    const vp = page.getViewport({ scale });
+    const c = document.createElement("canvas");
+    c.width = Math.round(vp.width);
+    c.height = Math.round(vp.height);
+    await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+    pages.push(c.toDataURL("image/webp", 0.76).split(",")[1]);
+    if (onPage) onPage(i, pdf.numPages);
+  }
+  return { pages, rawBase64: uint8ToBase64(new Uint8Array(buf)), sizeBytes: buf.byteLength };
+}
+
+async function fetchPyqDataArray() {
+  const info = await getFileInfo("pyq-data.js");
+  if (!info || !info.content) throw new Error("pyq-data.js not found in repo. Run the one-time setup script first.");
+  const text = base64ToUtf8(info.content);
+  const m = text.match(/VSSUT_PYQ_PDFS\s*=\s*(\[[\s\S]*?\]);/);
+  if (!m) throw new Error("Could not parse VSSUT_PYQ_PDFS inside pyq-data.js");
+  return { arr: JSON.parse(m[1]), sha: info.sha };
+}
+
+async function savePyqDataArray(arr, message) {
+  const content = "// Managed via VSSUTHAND Admin Panel — do not embed base64 here\nconst VSSUT_PYQ_PDFS = " + JSON.stringify(arr, null, 2) + ";\n";
+  await putFile("pyq-data.js", utf8ToBase64(content), message);
+}
+
+function fmtSize(bytes) {
+  const kb = bytes / 1024;
+  return kb >= 1024 ? { kb: +(kb.toFixed(1)), label: (kb / 1024).toFixed(2) + " MB" } : { kb: +(kb.toFixed(1)), label: Math.round(kb) + " KB" };
+}
+
+async function publishPyq() {
+  const btn = document.getElementById("publishBtn");
+  document.getElementById("pubLog").textContent = "";
+  const subj = document.getElementById("subjSel").value;
+  const subjText = document.getElementById("subjSel").selectedOptions[0].text.split("—")[1].trim();
+  const sem = document.getElementById("semSel").value;
+  const exam = document.getElementById("examSel").value;
+  const note = document.getElementById("yearNote").value.trim();
+
+  const semFolder = sem === "odd" ? "Odd_Sem" : sem === "even" ? "Even_Sem" : "Supplementary";
+  const semLabelBase = sem === "odd" ? "Odd Sem" : sem === "even" ? "Even Sem" : "Supplementary";
+  const examLabel = exam === "mid" ? "Mid Sem (30 Marks)" : exam === "end" ? "End Sem (50 Marks)" : semLabelBase;
+  const slugNote = note ? "-" + note.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "";
+  const pdfId = `pdf-${subj}-${sem}-${exam}${slugNote}`;
+  const cleanName = `${subjText.replace(/[^A-Za-z0-9]+/g, "_")}_${semFolder}_${exam.toUpperCase()}${note ? "_" + note.replace(/[^A-Za-z0-9]+/g, "_") : ""}.pdf`;
+  const relPath = `${semFolder}/${cleanName}`;
+
+  btn.disabled = true;
+  try {
+    let webpPages = [];
+    let sizeBytes = 0;
+
+    if (uploadMode === "pdf") {
+      const file = document.getElementById("pdfFile").files[0];
+      if (!file) throw new Error("Please select a PDF file first.");
+      appendLog(`Rendering PDF: ${file.name}...`);
+      setProgress(10);
+      const out = await pdfToWebpPages(file, 720, (i, total) => {
+        setProgress(10 + Math.round((i / total) * 30));
+        appendLog(`Rendered page ${i}/${total}`);
+      });
+      webpPages = out.pages;
+      sizeBytes = out.sizeBytes;
+
+      appendLog(`Uploading original PDF -> pyqs/${relPath}...`);
+      await putFile(`pyqs/${relPath}`, out.rawBase64, `Add PDF ${cleanName}`);
+      setProgress(50);
+    } else {
+      const files = Array.from(document.getElementById("imgFiles").files || []);
+      if (!files.length) throw new Error("Please select at least 1 image.");
+      appendLog(`Compressing ${files.length} image(s) to WebP...`);
+      for (let i = 0; i < files.length; i++) {
+        const b64 = await imageFileToWebpBase64(files[i], 720);
+        webpPages.push(b64);
+        sizeBytes += Math.round(b64.length * 0.75);
+        setProgress(10 + Math.round(((i + 1) / files.length) * 30));
+      }
+    }
+
+    appendLog(`Uploading ${webpPages.length} preview page(s) to pyq_pages/${pdfId}/...`);
+    for (let i = 0; i < webpPages.length; i++) {
+      await putFile(`pyq_pages/${pdfId}/p${i + 1}.webp`, webpPages[i], `Add ${pdfId} page ${i + 1}`);
+      setProgress(50 + Math.round(((i + 1) / webpPages.length) * 40));
+      appendLog(`Uploaded p${i + 1}.webp (${i + 1}/${webpPages.length})`);
+    }
+
+    appendLog("Updating pyq-data.js...");
+    const { arr } = await fetchPyqDataArray();
+    const sz = fmtSize(sizeBytes);
+    const entry = {
+      id: pdfId,
+      subject: subj,
+      sem: sem,
+      semLabel: note ? `${examLabel} • ${note}` : examLabel,
+      examType: exam,
+      title: `${subjText} — ${examLabel}${note ? " (" + note + ")" : ""}`,
+      filename: cleanName,
+      relPath: relPath,
+      pages: webpPages.length,
+      sizeKB: sz.kb,
+      sizeLabel: sz.label,
+      examScope: `${semLabelBase} • ${examLabel}${note ? " • " + note : ""}`
+    };
+    const idx = arr.findIndex(x => x.id === pdfId);
+    if (idx >= 0) arr[idx] = entry;
+    else arr.push(entry);
+
+    await savePyqDataArray(arr, `Publish ${entry.title}`);
+    setProgress(100);
+    appendLog(`✅ DONE! "${entry.title}" (${webpPages.length} pages) is now published.\nWait ~60 seconds for deployment, then refresh your site.`);
+    loadLiveList();
+  } catch (err) {
+    appendLog("❌ Error: " + err.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function loadLiveList() {
+  const box = document.getElementById("liveList");
+  box.innerHTML = '<p class="hint">Loading pyq-data.js...</p>';
+  try {
+    const { arr } = await fetchPyqDataArray();
+    if (!arr.length) { box.innerHTML = '<p class="hint">No papers listed yet.</p>'; return; }
+    box.innerHTML = arr.map(p => `
+      <div class="list-item">
+        <div>
+          <strong>${p.title}</strong>
+          <small>${p.id} • ${p.pages}p • ${p.sizeLabel} • ${p.examScope}</small>
+        </div>
+        <button class="btn-danger" onclick="deleteEntry('${p.id}')">Delete</button>
+      </div>
+    `).join("");
+  } catch (err) {
+    box.innerHTML = `<p class="hint err-text">${err.message}</p>`;
+  }
+}
+
+async function deleteEntry(id) {
+  if (!confirm(`Remove "${id}" from your website list?`)) return;
+  try {
+    const { arr } = await fetchPyqDataArray();
+    const next = arr.filter(x => x.id !== id);
+    await savePyqDataArray(next, `Remove ${id} from pyq-data.js`);
+    loadLiveList();
+  } catch (err) {
+    alert("Delete failed: " + err.message);
+  }
+}
+
+loadSavedCfg();
+</script>
+</body>
+</html>
