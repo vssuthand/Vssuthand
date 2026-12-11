@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>VSSUTHAND Admin — Private PYQ Uploader</title>
+<title>VSSUTHAND Admin — Fast Site Manager</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#02040a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,7 @@
 <style>
   :root {
     --bg: #02040a;
-    --card: rgba(12, 22, 42, 0.78);
+    --card: rgba(12, 22, 42, 0.80);
     --border: rgba(92, 184, 255, 0.24);
     --cyan: #00d9ff;
     --blue: #146ef5;
@@ -30,12 +30,12 @@
     background: radial-gradient(circle at 20% 0%, #0b1e3f 0%, #02040a 60%);
     color: var(--text);
     font-family: var(--body);
-    padding: 18px 14px 48px;
+    padding: 18px 14px 56px;
   }
-  .wrap { max-width: 720px; margin: 0 auto; }
+  .wrap { max-width: 780px; margin: 0 auto; }
   .top {
     display: flex; justify-content: space-between; align-items: center;
-    gap: 10px; flex-wrap: wrap; margin-bottom: 18px;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 16px;
   }
   .brand { font: 700 22px var(--disp); letter-spacing: 0.4px; }
   .brand span { color: var(--cyan); }
@@ -55,48 +55,53 @@
   }
   h2 { margin: 0 0 12px; font: 700 16px var(--disp); color: #dff5ff; display: flex; align-items: center; gap: 8px; }
   label { display: block; font-size: 12.5px; color: var(--muted); margin: 10px 0 5px; font-weight: 500; }
-  input, select {
-    width: 100%; padding: 11px 12px; border-radius: 11px;
+  input, select, textarea {
+    width: 100%; padding: 10px 12px; border-radius: 11px;
     border: 1px solid rgba(110, 190, 255, 0.25);
-    background: rgba(4, 10, 24, 0.85); color: var(--text);
+    background: rgba(4, 10, 24, 0.88); color: var(--text);
     font: 500 14px var(--body); outline: none;
   }
-  input:focus, select:focus { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(0,217,255,0.18); }
+  textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; min-height: 220px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(0,217,255,0.18); }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  @media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
-  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  @media (max-width: 560px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
   button {
-    cursor: pointer; border: none; border-radius: 11px; padding: 11px 16px;
-    font: 600 14px var(--body); transition: transform 0.12s ease, opacity 0.15s;
+    cursor: pointer; border: none; border-radius: 11px; padding: 10px 15px;
+    font: 600 13.5px var(--body); transition: transform 0.12s ease, opacity 0.15s;
   }
   button:active { transform: scale(0.98); }
   button:disabled { opacity: 0.5; cursor: not-allowed; }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--blue), var(--cyan));
-    color: #02101f; flex: 1;
-  }
-  .btn-ghost {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid var(--border); color: var(--text);
-  }
+  .btn-primary { background: linear-gradient(135deg, var(--blue), var(--cyan)); color: #02101f; flex: 1; }
+  .btn-ghost { background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: var(--text); }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
   .btn-danger {
-    background: rgba(255, 77, 109, 0.14);
-    border: 1px solid rgba(255, 77, 109, 0.4); color: #ff8fa3;
-    padding: 7px 11px; font-size: 12px;
+    background: rgba(255, 77, 109, 0.14); border: 1px solid rgba(255, 77, 109, 0.4);
+    color: #ff8fa3; padding: 6px 10px; font-size: 12px; border-radius: 9px;
+  }
+  .nav-tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px;
+  }
+  .nav-tab {
+    text-align: center; padding: 11px 8px; border-radius: 13px;
+    background: rgba(12, 22, 42, 0.72); border: 1px solid var(--border);
+    color: var(--muted); font: 600 13.5px var(--disp); cursor: pointer;
+  }
+  .nav-tab.active {
+    background: linear-gradient(135deg, rgba(20,110,245,0.38), rgba(0,217,255,0.22));
+    border-color: var(--cyan); color: #fff;
   }
   .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
   .tab {
-    flex: 1; text-align: center; padding: 10px; border-radius: 11px;
+    flex: 1; text-align: center; padding: 9px; border-radius: 11px;
     background: rgba(255,255,255,0.04); border: 1px solid var(--border);
-    color: var(--muted); font-weight: 600; font-size: 13.5px; cursor: pointer;
+    color: var(--muted); font-weight: 600; font-size: 13px; cursor: pointer;
   }
-  .tab.active {
-    background: rgba(0, 217, 255, 0.15); border-color: var(--cyan); color: #fff;
-  }
+  .tab.active { background: rgba(0, 217, 255, 0.15); border-color: var(--cyan); color: #fff; }
   .drop {
     border: 1.5px dashed rgba(0, 217, 255, 0.45); border-radius: 14px;
-    padding: 18px; text-align: center; background: rgba(0, 217, 255, 0.04);
-    margin-top: 8px;
+    padding: 16px; text-align: center; background: rgba(0, 217, 255, 0.04); margin-top: 8px;
   }
   .drop input[type="file"] { background: transparent; border: none; padding: 6px 0; }
   .status {
@@ -105,10 +110,7 @@
     font-size: 12.5px; line-height: 1.55; color: #cde6ff;
     white-space: pre-wrap; max-height: 220px; overflow-y: auto; display: none;
   }
-  .bar-wrap {
-    height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08);
-    overflow: hidden; margin-top: 10px; display: none;
-  }
+  .bar-wrap { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin-top: 10px; display: none; }
   .bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--cyan)); transition: width 0.2s; }
   .list-item {
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
@@ -116,128 +118,323 @@
     background: rgba(255,255,255,0.03); border: 1px solid rgba(110,190,255,0.14);
     margin-bottom: 8px;
   }
-  .list-item strong { display: block; font-size: 13.5px; color: #fff; }
-  .list-item small { color: var(--muted); font-size: 11.5px; }
-  .ok-text { color: var(--ok); }
-  .err-text { color: #ff8fa3; }
+  .list-item-main { min-width: 0; flex: 1; }
+  .list-item strong { display: block; font-size: 13.5px; color: #fff; word-break: break-word; }
+  .list-item small { display: block; color: var(--muted); font-size: 11.5px; word-break: break-all; margin-top: 2px; }
+  .list-acts { display: flex; gap: 6px; flex-shrink: 0; }
+  .crumbs {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    padding: 8px 11px; border-radius: 10px; background: rgba(4, 10, 24, 0.7);
+    border: 1px solid rgba(110,190,255,0.18); font-size: 12.5px; margin-bottom: 12px;
+  }
+  .crumb { color: var(--cyan); cursor: pointer; font-weight: 600; }
+  .crumb:hover { text-decoration: underline; }
   .hint { font-size: 11.5px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+  .err-text { color: #ff8fa3; }
+  .section-panel { display: none; }
+  .section-panel.active { display: block; }
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(2, 4, 10, 0.82); backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center; padding: 14px; z-index: 99;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-box {
+    width: 100%; max-width: 660px; max-height: 90vh; overflow-y: auto;
+    background: #0a1428; border: 1px solid var(--cyan); border-radius: 18px; padding: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+  }
+  a.link-url { color: var(--cyan); text-decoration: none; }
+  a.link-url:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand">VSSUT<span>HAND</span> Admin</div>
+    <div class="brand">VSSUT<span>HAND</span> Admin ⚡</div>
     <span class="badge" id="authBadge">🔒 Locked</span>
   </div>
 
-  <!-- 1. GITHUB AUTH -->
+  <!-- AUTH CARD -->
   <div class="card">
-    <h2>1. Admin Access (Saved Only on Your Phone)</h2>
-    <div class="grid2">
-      <div>
-        <label>GitHub Username / Owner</label>
-        <input id="ghOwner" value="vssuthand" placeholder="vssuthand">
+    <details open id="authDetails">
+      <summary style="cursor:pointer;font:700 15px var(--disp);color:#dff5ff">Admin Access (GitHub Token — Saved Only on Your Phone)</summary>
+      <div class="grid2" style="margin-top:8px">
+        <div>
+          <label>GitHub Owner</label>
+          <input id="ghOwner" value="vssuthand" placeholder="vssuthand">
+        </div>
+        <div>
+          <label>Repository Name</label>
+          <input id="ghRepo" value="Vssuthand" placeholder="Vssuthand">
+        </div>
       </div>
-      <div>
-        <label>Repository Name</label>
-        <input id="ghRepo" value="Vssuthand" placeholder="Vssuthand">
+      <div class="grid2">
+        <div>
+          <label>Branch</label>
+          <input id="ghBranch" value="main" placeholder="main">
+        </div>
+        <div>
+          <label>GitHub Personal Access Token</label>
+          <input id="ghToken" type="password" placeholder="ghp_... or github_pat_...">
+        </div>
       </div>
-    </div>
-    <div class="grid2">
-      <div>
-        <label>Branch</label>
-        <input id="ghBranch" value="main" placeholder="main">
+      <div class="row">
+        <button class="btn-primary" onclick="saveAndVerifyAuth()">Save & Verify Access</button>
+        <button class="btn-ghost" onclick="clearAuth()">Lock / Clear Token</button>
       </div>
-      <div>
-        <label>GitHub Personal Access Token</label>
-        <input id="ghToken" type="password" placeholder="ghp_... or github_pat_...">
-      </div>
-    </div>
-    <p class="hint">Your token stays strictly in this browser's localStorage. Nobody visiting your site can upload or edit anything without it.</p>
-    <div class="row">
-      <button class="btn-primary" onclick="saveAndVerifyAuth()">Save & Verify Access</button>
-      <button class="btn-ghost" onclick="clearAuth()">Lock / Clear Token</button>
-    </div>
-    <div class="status" id="authStatus"></div>
+      <div class="status" id="authStatus"></div>
+    </details>
   </div>
 
-  <!-- 2. UPLOAD NEW PAPER -->
-  <div class="card">
-    <h2>2. Add New PYQ (PDF or Photos)</h2>
-    <div class="tabs">
-      <div class="tab active" id="tabPdf" onclick="setMode('pdf')">📄 Upload PDF</div>
-      <div class="tab" id="tabImg" onclick="setMode('img')">🖼️ Upload Images</div>
+  <!-- MAIN SECTION TABS -->
+  <div class="nav-tabs">
+    <div class="nav-tab active" id="nav-pyq" onclick="switchSection('pyq')">📄 PYQs</div>
+    <div class="nav-tab" id="nav-links" onclick="switchSection('links')">🔗 Links</div>
+    <div class="nav-tab" id="nav-files" onclick="switchSection('files')">📁 Files</div>
+  </div>
+
+  <!-- ================= SECTION 1: PYQ MANAGER ================= -->
+  <div class="section-panel active" id="sec-pyq">
+    <div class="card">
+      <h2>Add New PYQ (Single-Commit Fast Upload)</h2>
+      <div class="tabs">
+        <div class="tab active" id="tabPdf" onclick="setMode('pdf')">📄 Upload PDF</div>
+        <div class="tab" id="tabImg" onclick="setMode('img')">🖼️ Upload Images</div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label>Subject</label>
+          <select id="subjSel">
+            <option value="math1">MA-1101 — Mathematics - I</option>
+            <option value="math2">MA-1102 — Mathematics - II</option>
+            <option value="mechanics">ME-1101 — Engineering Mechanics</option>
+            <option value="chemistry">CY-1101 — Engineering Chemistry</option>
+            <option value="physics">PH-1101 — Engineering Physics</option>
+            <option value="bee">EE-1101 — Basic Electrical Engg.</option>
+            <option value="be">EC-1101 — Basic Electronics</option>
+            <option value="cds">CS-1101 — C and Data Structures</option>
+            <option value="bce">CE-1101 — Basic Civil Engineering</option>
+            <option value="bmp">PE-1101 — Basic Manufacturing Processes</option>
+            <option value="uhv">EA-1101 — Universal Human Values - I</option>
+            <option value="etw">HS-1101 — English for Technical Writing</option>
+          </select>
+        </div>
+        <div>
+          <label>Semester</label>
+          <select id="semSel">
+            <option value="odd">Odd Sem</option>
+            <option value="even">Even Sem</option>
+            <option value="supp">Supplementary</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label>Exam Type</label>
+          <select id="examSel">
+            <option value="mid">Mid Sem (30 Marks)</option>
+            <option value="end">End Sem (50 Marks)</option>
+            <option value="all">Both Mid & End Sem</option>
+          </select>
+        </div>
+        <div>
+          <label>Custom Label / Year (Optional)</label>
+          <input id="yearNote" placeholder="e.g. 2024-25 or Set-A">
+        </div>
+      </div>
+
+      <div class="drop" id="pdfDrop">
+        <label style="margin:0 0 6px;color:#dff5ff">Select PDF (batches all WebP pages + original PDF into 1 fast commit)</label>
+        <input type="file" id="pdfFile" accept="application/pdf">
+      </div>
+      <div class="drop" id="imgDrop" style="display:none">
+        <label style="margin:0 0 6px;color:#dff5ff">Select Question Paper Photos (JPG / PNG / WebP)</label>
+        <input type="file" id="imgFiles" accept="image/*" multiple>
+      </div>
+
+      <div class="row">
+        <button class="btn-primary" id="publishBtn" onclick="publishPyq()">🚀 Publish PYQ to Live Site</button>
+      </div>
+      <div class="bar-wrap" id="progWrap"><div class="bar" id="progBar"></div></div>
+      <div class="status" id="pubLog"></div>
     </div>
 
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+        <h2 style="margin:0">Live Papers (Edit / Delete)</h2>
+        <button class="btn-ghost btn-sm" onclick="loadLiveList()">↻ Refresh</button>
+      </div>
+      <div id="liveList"><p class="hint">Verify admin access above to load live papers.</p></div>
+    </div>
+  </div>
+
+  <!-- ================= SECTION 2: LINKS MANAGER ================= -->
+  <div class="section-panel" id="sec-links">
+    <div class="card">
+      <h2>Add / Edit YouTube & Study Links</h2>
+      <div class="grid3">
+        <div>
+          <label>Subject</label>
+          <select id="linkSubjSel" onchange="renderLinksList()">
+            <option value="math1">Mathematics - I</option>
+            <option value="math2">Mathematics - II</option>
+            <option value="mechanics">Engg. Mechanics</option>
+            <option value="chemistry">Chemistry</option>
+            <option value="physics">Physics</option>
+            <option value="bee">Basic Electrical</option>
+            <option value="be">Basic Electronics</option>
+            <option value="cds">C & Data Structures</option>
+            <option value="bce">Basic Civil</option>
+            <option value="bmp">Basic Manufacturing</option>
+            <option value="uhv">UHV - I</option>
+            <option value="etw">English (ETW)</option>
+          </select>
+        </div>
+        <div>
+          <label>Link Section</label>
+          <select id="linkTypeSel" onchange="toggleModulePicker(); renderLinksList();">
+            <option value="module">Syllabus Module Videos</option>
+            <option value="pyq">PYQ Solution Videos</option>
+          </select>
+        </div>
+        <div id="linkModWrap">
+          <label>Module</label>
+          <select id="linkModSel" onchange="renderLinksList()">
+            <option value="1">Module 1</option>
+            <option value="2">Module 2</option>
+            <option value="3">Module 3</option>
+            <option value="4">Module 4</option>
+            <option value="5">Module 5</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-top:6px">
+        <div>
+          <label>Topic Name</label>
+          <input id="newLinkTopic" placeholder="e.g. Improper Integrals">
+        </div>
+        <div>
+          <label>Link Title</label>
+          <input id="newLinkTitle" placeholder="e.g. One-Shot Video (Hindi) — Gajendra Purohit">
+        </div>
+      </div>
+      <div>
+        <label>URL (YouTube / Google Drive / Website Link)</label>
+        <input id="newLinkUrl" placeholder="https://www.youtube.com/watch?v=...">
+      </div>
+      <div class="row">
+        <button class="btn-primary" id="saveLinkBtn" onclick="addOrUpdateLink()">➕ Add Link to Live Site</button>
+        <button class="btn-ghost" id="cancelLinkEditBtn" style="display:none" onclick="cancelLinkEdit()">Cancel Edit</button>
+      </div>
+      <div class="status" id="linkLog"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+        <h2 style="margin:0">Existing Links</h2>
+        <button class="btn-ghost btn-sm" onclick="loadLinksData()">↻ Refresh</button>
+      </div>
+      <div id="linksList"><p class="hint">Verify admin access above to load links from <b>links-data.js</b>.</p></div>
+    </div>
+  </div>
+
+  <!-- ================= SECTION 3: FILE MANAGER ================= -->
+  <div class="section-panel" id="sec-files">
+    <div class="card">
+      <h2>Upload or Create Any File in Repo</h2>
+      <div class="crumbs" id="fileCrumbs"></div>
+
+      <div class="grid2">
+        <div class="drop" style="margin-top:0">
+          <label style="margin:0 0 6px;color:#dff5ff">Upload / Replace File(s) Here</label>
+          <input type="file" id="repoUploadFiles" multiple>
+          <div class="row" style="margin-top:8px">
+            <button class="btn-primary btn-sm" id="repoUploadBtn" onclick="uploadRepoFiles()">⬆ Upload to Current Folder</button>
+          </div>
+        </div>
+        <div class="drop" style="margin-top:0;text-align:left">
+          <label style="margin:0 0 6px;color:#dff5ff">Create New Text / Code File</label>
+          <input id="newFileName" placeholder="e.g. notes.txt or folder/file.json">
+          <div class="row" style="margin-top:8px">
+            <button class="btn-ghost btn-sm" style="flex:1" onclick="openNewFileEditor()">✏️ Create & Edit</button>
+          </div>
+        </div>
+      </div>
+      <div class="status" id="fileLog"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+        <h2 style="margin:0">Repository Files</h2>
+        <button class="btn-ghost btn-sm" onclick="loadRepoDir(currentDir)">↻ Refresh</button>
+      </div>
+      <div id="repoFileList"><p class="hint">Verify admin access above to browse, edit, or delete files.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT PYQ MODAL -->
+<div class="modal-bg" id="pyqEditModal">
+  <div class="modal-box">
+    <h2>Edit PYQ Entry</h2>
+    <input type="hidden" id="epId">
     <div class="grid2">
+      <div><label>Title</label><input id="epTitle"></div>
+      <div><label>Semester Label (Tab Name)</label><input id="epSemLabel"></div>
+    </div>
+    <div class="grid3">
       <div>
         <label>Subject</label>
-        <select id="subjSel">
-          <option value="math1">MA-1101 — Mathematics - I</option>
-          <option value="math2">MA-1102 — Mathematics - II</option>
-          <option value="mechanics">ME-1101 — Engineering Mechanics</option>
-          <option value="chemistry">CY-1101 — Engineering Chemistry</option>
-          <option value="physics">PH-1101 — Engineering Physics</option>
-          <option value="bee">EE-1101 — Basic Electrical Engg.</option>
-          <option value="be">EC-1101 — Basic Electronics</option>
-          <option value="cds">CS-1101 — C and Data Structures</option>
-          <option value="bce">CE-1101 — Basic Civil Engineering</option>
-          <option value="bmp">PE-1101 — Basic Manufacturing Processes</option>
-          <option value="uhv">EA-1101 — Universal Human Values - I</option>
-          <option value="etw">HS-1101 — English for Technical Writing</option>
+        <select id="epSubj">
+          <option value="math1">math1</option><option value="math2">math2</option>
+          <option value="mechanics">mechanics</option><option value="chemistry">chemistry</option>
+          <option value="physics">physics</option><option value="bee">bee</option>
+          <option value="be">be</option><option value="cds">cds</option>
+          <option value="bce">bce</option><option value="bmp">bmp</option>
+          <option value="uhv">uhv</option><option value="etw">etw</option>
         </select>
       </div>
       <div>
         <label>Semester</label>
-        <select id="semSel">
-          <option value="odd">Odd Sem</option>
-          <option value="even">Even Sem</option>
-          <option value="supp">Supplementary</option>
-        </select>
+        <select id="epSem"><option value="odd">odd</option><option value="even">even</option><option value="supp">supp</option></select>
       </div>
-    </div>
-
-    <div class="grid2">
       <div>
         <label>Exam Type</label>
-        <select id="examSel">
-          <option value="mid">Mid Sem (30 Marks)</option>
-          <option value="end">End Sem (50 Marks)</option>
-          <option value="all">Both Mid & End Sem</option>
-        </select>
-      </div>
-      <div>
-        <label>Custom Label / Year (Optional)</label>
-        <input id="yearNote" placeholder="e.g. 2024-25 or Set-A">
+        <select id="epExam"><option value="mid">mid</option><option value="end">end</option><option value="all">all</option></select>
       </div>
     </div>
-
-    <div class="drop" id="pdfDrop">
-      <label style="margin:0 0 6px;color:#dff5ff">Select a PDF file (auto-converts all pages to fast WebP + uploads original PDF)</label>
-      <input type="file" id="pdfFile" accept="application/pdf">
+    <div class="grid2">
+      <div><label>Pages Count</label><input id="epPages" type="number" min="1"></div>
+      <div><label>Exam Scope Text</label><input id="epScope"></div>
     </div>
-
-    <div class="drop" id="imgDrop" style="display:none">
-      <label style="margin:0 0 6px;color:#dff5ff">Select 1 or more Question Paper Photos (JPG / PNG / WebP)</label>
-      <input type="file" id="imgFiles" accept="image/*" multiple>
-      <p class="hint">Tip: Select images in page order. They are automatically compressed to crisp WebP so the site never lags.</p>
+    <div class="grid2">
+      <div><label>Filename</label><input id="epFilename"></div>
+      <div><label>Relative Path (under pyqs/)</label><input id="epRelPath"></div>
     </div>
-
     <div class="row">
-      <button class="btn-primary" id="publishBtn" onclick="publishPyq()">🚀 Publish to Live Site</button>
+      <button class="btn-primary" onclick="savePyqEdit()">💾 Save Changes</button>
+      <button class="btn-ghost" onclick="closeModal('pyqEditModal')">Cancel</button>
     </div>
-
-    <div class="bar-wrap" id="progWrap"><div class="bar" id="progBar"></div></div>
-    <div class="status" id="pubLog"></div>
   </div>
+</div>
 
-  <!-- 3. MANAGE EXISTING -->
-  <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
-      <h2 style="margin:0">3. Live Papers in pyq-data.js</h2>
-      <button class="btn-ghost" style="padding:7px 12px;font-size:12.5px" onclick="loadLiveList()">↻ Refresh</button>
+<!-- TEXT FILE EDITOR MODAL -->
+<div class="modal-bg" id="fileEditModal">
+  <div class="modal-box">
+    <h2 id="feHeading">Edit File</h2>
+    <label>File Path in Repository</label>
+    <input id="fePath" readonly>
+    <label>Content</label>
+    <textarea id="feContent"></textarea>
+    <label>Commit Message</label>
+    <input id="feMsg" value="Update file via Admin Panel">
+    <div class="row">
+      <button class="btn-primary" id="feSaveBtn" onclick="saveEditedFile()">💾 Save & Commit</button>
+      <button class="btn-ghost" onclick="closeModal('fileEditModal')">Cancel</button>
     </div>
-    <div id="liveList"><p class="hint">Verify admin access above to load and manage live papers.</p></div>
   </div>
 </div>
 
@@ -245,6 +442,19 @@
 pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
 let uploadMode = "pdf";
+let cachedPyqs = [];
+let cachedLinks = { videoDir: null, pyqVideoDir: null };
+let editingLinkIdx = -1;
+let currentDir = "";
+
+function switchSection(name) {
+  ["pyq", "links", "files"].forEach(s => {
+    document.getElementById("nav-" + s).classList.toggle("active", s === name);
+    document.getElementById("sec-" + s).classList.toggle("active", s === name);
+  });
+  if (name === "links" && !cachedLinks.videoDir) loadLinksData();
+  if (name === "files") loadRepoDir(currentDir);
+}
 
 function setMode(m) {
   uploadMode = m;
@@ -253,6 +463,8 @@ function setMode(m) {
   document.getElementById("pdfDrop").style.display = m === "pdf" ? "block" : "none";
   document.getElementById("imgDrop").style.display = m === "img" ? "block" : "none";
 }
+
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
 function getCfg() {
   return {
@@ -282,6 +494,8 @@ function clearAuth() {
   document.getElementById("authBadge").textContent = "🔒 Locked";
   showBox("authStatus", "Token cleared from this device.");
   document.getElementById("liveList").innerHTML = '<p class="hint">Locked.</p>';
+  document.getElementById("linksList").innerHTML = '<p class="hint">Locked.</p>';
+  document.getElementById("repoFileList").innerHTML = '<p class="hint">Locked.</p>';
 }
 
 function showBox(id, msg) {
@@ -291,8 +505,8 @@ function showBox(id, msg) {
   el.scrollTop = el.scrollHeight;
 }
 
-function appendLog(msg) {
-  const el = document.getElementById("pubLog");
+function appendLog(id, msg) {
+  const el = document.getElementById(id);
   el.style.display = "block";
   el.textContent += (el.textContent ? "\n" : "") + msg;
   el.scrollTop = el.scrollHeight;
@@ -303,11 +517,19 @@ function setProgress(pct) {
   document.getElementById("progBar").style.width = Math.min(100, Math.max(0, pct)) + "%";
 }
 
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
 async function ghFetch(path, opts = {}) {
   const { owner, repo, token } = getCfg();
   if (!token) throw new Error("Enter your GitHub Personal Access Token first.");
-  const res = await fetch(`https://api.github.com/repos/${owner}/${repo}${path}`, {
+  const isGet = !opts.method || opts.method.toUpperCase() === "GET";
+  const sep = path.includes("?") ? "&" : "?";
+  const url = `https://api.github.com/repos/${owner}/${repo}${path}${isGet ? sep + "_t=" + Date.now() : ""}`;
+  const res = await fetch(url, {
     ...opts,
+    cache: "no-store",
     headers: {
       "Authorization": `Bearer ${token}`,
       "Accept": "application/vnd.github+json",
@@ -331,7 +553,8 @@ async function saveAndVerifyAuth(silent = false) {
     const info = await ghFetch("");
     const canPush = info.permissions && info.permissions.push;
     document.getElementById("authBadge").textContent = canPush ? "✅ Admin Unlocked" : "⚠️ Read-Only Token";
-    if (!silent) showBox("authStatus", canPush ? `Connected to ${info.full_name} (Push access confirmed)` : "Connected, but this token does not have write/Contents permission.");
+    if (canPush) document.getElementById("authDetails").open = false;
+    if (!silent) showBox("authStatus", canPush ? `Connected to ${info.full_name} (Push access confirmed)` : "Token does not have write/Contents permission.");
     if (canPush) loadLiveList();
   } catch (err) {
     document.getElementById("authBadge").textContent = "❌ Auth Failed";
@@ -339,13 +562,13 @@ async function saveAndVerifyAuth(silent = false) {
   }
 }
 
+function encPath(p) { return encodeURIComponent(p).replace(/%2F/g, "/"); }
+
 async function getFileInfo(filePath) {
   const { branch } = getCfg();
   try {
-    return await ghFetch(`/contents/${encodeURIComponent(filePath).replace(/%2F/g, "/")}?ref=${encodeURIComponent(branch)}`);
-  } catch (e) {
-    return null;
-  }
+    return await ghFetch(`/contents/${encPath(filePath)}?ref=${encodeURIComponent(branch)}`);
+  } catch (e) { return null; }
 }
 
 async function putFile(filePath, base64Content, message) {
@@ -353,25 +576,93 @@ async function putFile(filePath, base64Content, message) {
   const existing = await getFileInfo(filePath);
   const body = { message, content: base64Content, branch };
   if (existing && existing.sha) body.sha = existing.sha;
-  return await ghFetch(`/contents/${encodeURIComponent(filePath).replace(/%2F/g, "/")}`, {
-    method: "PUT",
-    body: JSON.stringify(body)
+  return await ghFetch(`/contents/${encPath(filePath)}`, { method: "PUT", body: JSON.stringify(body) });
+}
+
+async function ghFetchRetry(path, opts = {}, retries = 3) {
+  let lastErr;
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      return await ghFetch(path, opts);
+    } catch (err) {
+      lastErr = err;
+      if (attempt < retries && /failed to fetch|network|load failed/i.test(err.message || "")) {
+        await new Promise(r => setTimeout(r, 900 * attempt));
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastErr;
+}
+
+/* Single-commit batch uploader using GitHub Git Trees API (sequential + auto-retry for mobile 5G) */
+async function commitBatchFiles(filesList, commitMessage, onStep) {
+  const { branch } = getCfg();
+  let stepLabel = "fetching branch ref";
+  try {
+    const refData = await ghFetchRetry(`/git/ref/heads/${encodeURIComponent(branch)}`);
+    const latestCommitSha = refData.object.sha;
+
+    stepLabel = "fetching base tree";
+    const commitData = await ghFetchRetry(`/git/commits/${latestCommitSha}`);
+    const baseTreeSha = commitData.tree.sha;
+
+    const treeEntries = [];
+    for (let i = 0; i < filesList.length; i++) {
+      const f = filesList[i];
+      stepLabel = `uploading file ${i + 1}/${filesList.length} (${f.path})`;
+      const blob = await ghFetchRetry("/git/blobs", {
+        method: "POST",
+        body: JSON.stringify({ content: f.base64, encoding: "base64" })
+      });
+      if (onStep) onStep(i + 1, filesList.length, f.path);
+      treeEntries.push({ path: f.path, mode: "100644", type: "blob", sha: blob.sha });
+    }
+
+    stepLabel = "creating Git tree";
+    const newTree = await ghFetchRetry("/git/trees", {
+      method: "POST",
+      body: JSON.stringify({ base_tree: baseTreeSha, tree: treeEntries })
+    });
+
+    stepLabel = "creating Git commit";
+    const newCommit = await ghFetchRetry("/git/commits", {
+      method: "POST",
+      body: JSON.stringify({
+        message: commitMessage,
+        tree: newTree.sha,
+        parents: [latestCommitSha]
+      })
+    });
+
+    stepLabel = "updating branch head";
+    await ghFetchRetry(`/git/refs/heads/${encodeURIComponent(branch)}`, {
+      method: "PATCH",
+      body: JSON.stringify({ sha: newCommit.sha, force: false })
+    });
+
+    return newCommit.sha;
+  } catch (err) {
+    throw new Error(`${err.message} while ${stepLabel}`);
+  }
+}
+
+async function deleteRepoFileApi(filePath, sha, message) {
+  const { branch } = getCfg();
+  return await ghFetch(`/contents/${encPath(filePath)}`, {
+    method: "DELETE",
+    body: JSON.stringify({ message, sha, branch })
   });
 }
 
 function uint8ToBase64(u8) {
   let bin = "";
   const chunk = 0x8000;
-  for (let i = 0; i < u8.length; i += chunk) {
-    bin += String.fromCharCode.apply(null, u8.subarray(i, i + chunk));
-  }
+  for (let i = 0; i < u8.length; i += chunk) bin += String.fromCharCode.apply(null, u8.subarray(i, i + chunk));
   return btoa(bin);
 }
-
-function utf8ToBase64(str) {
-  return uint8ToBase64(new TextEncoder().encode(str));
-}
-
+function utf8ToBase64(str) { return uint8ToBase64(new TextEncoder().encode(str)); }
 function base64ToUtf8(b64) {
   const bin = atob(b64.replace(/\s/g, ""));
   const u8 = new Uint8Array(bin.length);
@@ -379,47 +670,40 @@ function base64ToUtf8(b64) {
   return new TextDecoder().decode(u8);
 }
 
+/* ==================== 1. PYQ MANAGER ==================== */
 async function imageFileToWebpBase64(file, maxW = 720) {
   const url = URL.createObjectURL(file);
   try {
-    const img = await new Promise((res, rej) => {
-      const el = new Image();
-      el.onload = () => res(el);
-      el.onerror = rej;
-      el.src = url;
-    });
+    const img = await new Promise((res, rej) => { const el = new Image(); el.onload = () => res(el); el.onerror = rej; el.src = url; });
     const scale = Math.min(1, maxW / img.naturalWidth);
-    const w = Math.round(img.naturalWidth * scale);
-    const h = Math.round(img.naturalHeight * scale);
     const c = document.createElement("canvas");
-    c.width = w; c.height = h;
+    c.width = Math.round(img.naturalWidth * scale);
+    c.height = Math.round(img.naturalHeight * scale);
     const ctx = c.getContext("2d");
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, w, h);
-    ctx.drawImage(img, 0, 0, w, h);
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, 0, 0, c.width, c.height);
     return c.toDataURL("image/webp", 0.76).split(",")[1];
-  } finally {
-    URL.revokeObjectURL(url);
-  }
+  } finally { URL.revokeObjectURL(url); }
 }
 
 async function pdfToWebpPages(file, maxW = 720, onPage) {
   const buf = await file.arrayBuffer();
+  const rawBytes = new Uint8Array(buf.slice(0));
+  const rawBase64 = uint8ToBase64(rawBytes);
+  const sizeBytes = rawBytes.byteLength;
   const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
   const pages = [];
   for (let i = 1; i <= pdf.numPages; i++) {
     const page = await pdf.getPage(i);
     const vp0 = page.getViewport({ scale: 1.0 });
-    const scale = Math.max(1.0, maxW / vp0.width);
-    const vp = page.getViewport({ scale });
+    const vp = page.getViewport({ scale: Math.max(1.0, maxW / vp0.width) });
     const c = document.createElement("canvas");
-    c.width = Math.round(vp.width);
-    c.height = Math.round(vp.height);
+    c.width = Math.round(vp.width); c.height = Math.round(vp.height);
     await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
     pages.push(c.toDataURL("image/webp", 0.76).split(",")[1]);
     if (onPage) onPage(i, pdf.numPages);
   }
-  return { pages, rawBase64: uint8ToBase64(new Uint8Array(buf)), sizeBytes: buf.byteLength };
+  return { pages, rawBase64, sizeBytes };
 }
 
 async function fetchPyqDataArray() {
@@ -428,11 +712,11 @@ async function fetchPyqDataArray() {
   const text = base64ToUtf8(info.content);
   const m = text.match(/VSSUT_PYQ_PDFS\s*=\s*(\[[\s\S]*?\]);/);
   if (!m) throw new Error("Could not parse VSSUT_PYQ_PDFS inside pyq-data.js");
-  return { arr: JSON.parse(m[1]), sha: info.sha };
+  return JSON.parse(m[1]);
 }
 
 async function savePyqDataArray(arr, message) {
-  const content = "// Managed via VSSUTHAND Admin Panel — do not embed base64 here\nconst VSSUT_PYQ_PDFS = " + JSON.stringify(arr, null, 2) + ";\n";
+  const content = "// Managed via VSSUTHAND Admin Panel\nconst VSSUT_PYQ_PDFS = " + JSON.stringify(arr, null, 2) + ";\n";
   await putFile("pyq-data.js", utf8ToBase64(content), message);
 }
 
@@ -459,106 +743,392 @@ async function publishPyq() {
   const relPath = `${semFolder}/${cleanName}`;
 
   btn.disabled = true;
+  const t0 = Date.now();
   try {
-    let webpPages = [];
-    let sizeBytes = 0;
+    let webpPages = [], sizeBytes = 0;
+    const batch = [];
 
     if (uploadMode === "pdf") {
       const file = document.getElementById("pdfFile").files[0];
       if (!file) throw new Error("Please select a PDF file first.");
-      appendLog(`Rendering PDF: ${file.name}...`);
+      appendLog("pubLog", `Rendering PDF: ${file.name}...`);
       setProgress(10);
       const out = await pdfToWebpPages(file, 720, (i, total) => {
         setProgress(10 + Math.round((i / total) * 30));
-        appendLog(`Rendered page ${i}/${total}`);
       });
-      webpPages = out.pages;
-      sizeBytes = out.sizeBytes;
-
-      appendLog(`Uploading original PDF -> pyqs/${relPath}...`);
-      await putFile(`pyqs/${relPath}`, out.rawBase64, `Add PDF ${cleanName}`);
-      setProgress(50);
+      webpPages = out.pages; sizeBytes = out.sizeBytes;
+      appendLog("pubLog", `Rendered ${webpPages.length} pages in ${((Date.now() - t0)/1000).toFixed(1)}s`);
+      batch.push({ path: `pyqs/${relPath}`, base64: out.rawBase64 });
     } else {
       const files = Array.from(document.getElementById("imgFiles").files || []);
       if (!files.length) throw new Error("Please select at least 1 image.");
-      appendLog(`Compressing ${files.length} image(s) to WebP...`);
+      appendLog("pubLog", `Compressing ${files.length} image(s) to WebP...`);
       for (let i = 0; i < files.length; i++) {
         const b64 = await imageFileToWebpBase64(files[i], 720);
-        webpPages.push(b64);
-        sizeBytes += Math.round(b64.length * 0.75);
+        webpPages.push(b64); sizeBytes += Math.round(b64.length * 0.75);
         setProgress(10 + Math.round(((i + 1) / files.length) * 30));
       }
     }
 
-    appendLog(`Uploading ${webpPages.length} preview page(s) to pyq_pages/${pdfId}/...`);
     for (let i = 0; i < webpPages.length; i++) {
-      await putFile(`pyq_pages/${pdfId}/p${i + 1}.webp`, webpPages[i], `Add ${pdfId} page ${i + 1}`);
-      setProgress(50 + Math.round(((i + 1) / webpPages.length) * 40));
-      appendLog(`Uploaded p${i + 1}.webp (${i + 1}/${webpPages.length})`);
+      batch.push({ path: `pyq_pages/${pdfId}/p${i + 1}.webp`, base64: webpPages[i] });
     }
 
-    appendLog("Updating pyq-data.js...");
-    const { arr } = await fetchPyqDataArray();
+    const arr = await fetchPyqDataArray();
     const sz = fmtSize(sizeBytes);
     const entry = {
-      id: pdfId,
-      subject: subj,
-      sem: sem,
+      id: pdfId, subject: subj, sem,
       semLabel: note ? `${examLabel} • ${note}` : examLabel,
       examType: exam,
       title: `${subjText} — ${examLabel}${note ? " (" + note + ")" : ""}`,
-      filename: cleanName,
-      relPath: relPath,
-      pages: webpPages.length,
-      sizeKB: sz.kb,
-      sizeLabel: sz.label,
+      filename: cleanName, relPath, pages: webpPages.length,
+      sizeKB: sz.kb, sizeLabel: sz.label,
       examScope: `${semLabelBase} • ${examLabel}${note ? " • " + note : ""}`
     };
     const idx = arr.findIndex(x => x.id === pdfId);
-    if (idx >= 0) arr[idx] = entry;
-    else arr.push(entry);
+    if (idx >= 0) arr[idx] = entry; else arr.push(entry);
 
-    await savePyqDataArray(arr, `Publish ${entry.title}`);
+    const pyqDataText = "// Managed via VSSUTHAND Admin Panel\nconst VSSUT_PYQ_PDFS = " + JSON.stringify(arr, null, 2) + ";\n";
+    batch.push({ path: "pyq-data.js", base64: utf8ToBase64(pyqDataText) });
+
+    appendLog("pubLog", `Uploading ${batch.length} files in 1 single Git commit...`);
+    await commitBatchFiles(batch, `Publish ${entry.title}`, (done, total) => {
+      setProgress(45 + Math.round((done / total) * 50));
+    });
+
     setProgress(100);
-    appendLog(`✅ DONE! "${entry.title}" (${webpPages.length} pages) is now published.\nWait ~60 seconds for deployment, then refresh your site.`);
+    appendLog("pubLog", `✅ Published "${entry.title}" (${webpPages.length} pages) in ${((Date.now() - t0)/1000).toFixed(1)}s!`);
     loadLiveList();
   } catch (err) {
-    appendLog("❌ Error: " + err.message);
-  } finally {
-    btn.disabled = false;
-  }
+    appendLog("pubLog", "❌ Error: " + err.message);
+  } finally { btn.disabled = false; }
 }
 
 async function loadLiveList() {
   const box = document.getElementById("liveList");
   box.innerHTML = '<p class="hint">Loading pyq-data.js...</p>';
   try {
-    const { arr } = await fetchPyqDataArray();
-    if (!arr.length) { box.innerHTML = '<p class="hint">No papers listed yet.</p>'; return; }
-    box.innerHTML = arr.map(p => `
+    cachedPyqs = await fetchPyqDataArray();
+    if (!cachedPyqs.length) { box.innerHTML = '<p class="hint">No papers listed yet.</p>'; return; }
+    box.innerHTML = cachedPyqs.map(p => `
       <div class="list-item">
-        <div>
-          <strong>${p.title}</strong>
-          <small>${p.id} • ${p.pages}p • ${p.sizeLabel} • ${p.examScope}</small>
+        <div class="list-item-main">
+          <strong>${esc(p.title)}</strong>
+          <small>${esc(p.id)} • ${p.pages}p • ${esc(p.sizeLabel)} • ${esc(p.examScope)}</small>
         </div>
-        <button class="btn-danger" onclick="deleteEntry('${p.id}')">Delete</button>
+        <div class="list-acts">
+          <button class="btn-ghost btn-sm" onclick="openPyqEdit('${esc(p.id)}')">Edit</button>
+          <button class="btn-danger" onclick="deleteEntry('${esc(p.id)}')">Delete</button>
+        </div>
       </div>
     `).join("");
-  } catch (err) {
-    box.innerHTML = `<p class="hint err-text">${err.message}</p>`;
-  }
+  } catch (err) { box.innerHTML = `<p class="hint err-text">${esc(err.message)}</p>`; }
+}
+
+function openPyqEdit(id) {
+  const p = cachedPyqs.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById("epId").value = p.id;
+  document.getElementById("epTitle").value = p.title || "";
+  document.getElementById("epSemLabel").value = p.semLabel || "";
+  document.getElementById("epSubj").value = p.subject || "math1";
+  document.getElementById("epSem").value = p.sem || "odd";
+  document.getElementById("epExam").value = p.examType || "all";
+  document.getElementById("epPages").value = p.pages || 1;
+  document.getElementById("epScope").value = p.examScope || "";
+  document.getElementById("epFilename").value = p.filename || "";
+  document.getElementById("epRelPath").value = p.relPath || "";
+  document.getElementById("pyqEditModal").classList.add("open");
+}
+
+async function savePyqEdit() {
+  const id = document.getElementById("epId").value;
+  try {
+    const arr = await fetchPyqDataArray();
+    const p = arr.find(x => x.id === id);
+    if (!p) throw new Error("Entry not found");
+    p.title = document.getElementById("epTitle").value.trim();
+    p.semLabel = document.getElementById("epSemLabel").value.trim();
+    p.subject = document.getElementById("epSubj").value;
+    p.sem = document.getElementById("epSem").value;
+    p.examType = document.getElementById("epExam").value;
+    p.pages = parseInt(document.getElementById("epPages").value, 10) || 1;
+    p.examScope = document.getElementById("epScope").value.trim();
+    p.filename = document.getElementById("epFilename").value.trim();
+    p.relPath = document.getElementById("epRelPath").value.trim();
+    await savePyqDataArray(arr, `Edit ${p.id} metadata`);
+    closeModal("pyqEditModal");
+    loadLiveList();
+  } catch (err) { alert("Save failed: " + err.message); }
 }
 
 async function deleteEntry(id) {
   if (!confirm(`Remove "${id}" from your website list?`)) return;
   try {
-    const { arr } = await fetchPyqDataArray();
-    const next = arr.filter(x => x.id !== id);
-    await savePyqDataArray(next, `Remove ${id} from pyq-data.js`);
+    const arr = await fetchPyqDataArray();
+    await savePyqDataArray(arr.filter(x => x.id !== id), `Remove ${id} from pyq-data.js`);
     loadLiveList();
+  } catch (err) { alert("Delete failed: " + err.message); }
+}
+
+/* ==================== 2. LINKS MANAGER ==================== */
+function toggleModulePicker() {
+  const isMod = document.getElementById("linkTypeSel").value === "module";
+  document.getElementById("linkModWrap").style.display = isMod ? "block" : "none";
+}
+
+async function loadLinksData() {
+  const box = document.getElementById("linksList");
+  box.innerHTML = '<p class="hint">Loading links-data.js...</p>';
+  try {
+    const info = await getFileInfo("links-data.js");
+    if (!info || !info.content) {
+      throw new Error("links-data.js not found in repo yet. Run the one-time links setup command in Termux first.");
+    }
+    const text = base64ToUtf8(info.content);
+    const m1 = text.match(/VSSUT_VIDEO_DIRECTORY\s*=\s*(\{[\s\S]*?\});/);
+    const m2 = text.match(/VSSUT_PYQ_VIDEO_DIRECTORY\s*=\s*(\{[\s\S]*?\});/);
+    if (!m1 || !m2) throw new Error("Could not parse link directories in links-data.js");
+    cachedLinks.videoDir = JSON.parse(m1[1]);
+    cachedLinks.pyqVideoDir = JSON.parse(m2[1]);
+    renderLinksList();
   } catch (err) {
-    alert("Delete failed: " + err.message);
+    box.innerHTML = `<p class="hint err-text">${esc(err.message)}</p>`;
   }
+}
+
+function getCurrentLinkList() {
+  const subj = document.getElementById("linkSubjSel").value;
+  const type = document.getElementById("linkTypeSel").value;
+  if (type === "module") {
+    const mod = document.getElementById("linkModSel").value;
+    if (!cachedLinks.videoDir[subj]) cachedLinks.videoDir[subj] = {};
+    if (!cachedLinks.videoDir[subj][mod]) cachedLinks.videoDir[subj][mod] = [];
+    return cachedLinks.videoDir[subj][mod];
+  } else {
+    if (!cachedLinks.pyqVideoDir[subj]) cachedLinks.pyqVideoDir[subj] = [];
+    return cachedLinks.pyqVideoDir[subj];
+  }
+}
+
+function renderLinksList() {
+  const box = document.getElementById("linksList");
+  if (!cachedLinks.videoDir) return;
+  const list = getCurrentLinkList();
+  if (!list.length) {
+    box.innerHTML = '<p class="hint">No links in this section yet. Add one above!</p>';
+    return;
+  }
+  box.innerHTML = list.map((item, idx) => `
+    <div class="list-item">
+      <div class="list-item-main">
+        <strong>${esc(item.title || item.topic || "Untitled Link")}</strong>
+        <small>${esc(item.topic || "")} • <a class="link-url" href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.url)}</a></small>
+      </div>
+      <div class="list-acts">
+        <button class="btn-ghost btn-sm" onclick="startLinkEdit(${idx})">Edit</button>
+        <button class="btn-danger" onclick="deleteLink(${idx})">Delete</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function startLinkEdit(idx) {
+  const item = getCurrentLinkList()[idx];
+  if (!item) return;
+  editingLinkIdx = idx;
+  document.getElementById("newLinkTopic").value = item.topic || "";
+  document.getElementById("newLinkTitle").value = item.title || "";
+  document.getElementById("newLinkUrl").value = item.url || "";
+  document.getElementById("saveLinkBtn").textContent = "💾 Update Link";
+  document.getElementById("cancelLinkEditBtn").style.display = "inline-block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function cancelLinkEdit() {
+  editingLinkIdx = -1;
+  document.getElementById("newLinkTopic").value = "";
+  document.getElementById("newLinkTitle").value = "";
+  document.getElementById("newLinkUrl").value = "";
+  document.getElementById("saveLinkBtn").textContent = "➕ Add Link to Live Site";
+  document.getElementById("cancelLinkEditBtn").style.display = "none";
+}
+
+async function saveLinksFile(msg) {
+  const content =
+    "// Managed via VSSUTHAND Admin Panel\n" +
+    "const VSSUT_VIDEO_DIRECTORY = " + JSON.stringify(cachedLinks.videoDir) + ";\n\n" +
+    "const VSSUT_PYQ_VIDEO_DIRECTORY = " + JSON.stringify(cachedLinks.pyqVideoDir) + ";\n";
+  await putFile("links-data.js", utf8ToBase64(content), msg);
+}
+
+async function addOrUpdateLink() {
+  const topic = document.getElementById("newLinkTopic").value.trim();
+  const title = document.getElementById("newLinkTitle").value.trim();
+  const url = document.getElementById("newLinkUrl").value.trim();
+  if (!title || !url) { showBox("linkLog", "Please enter at least a Title and URL."); return; }
+  if (!cachedLinks.videoDir) { showBox("linkLog", "Links not loaded yet."); return; }
+
+  const subj = document.getElementById("linkSubjSel").value;
+  const type = document.getElementById("linkTypeSel").value;
+  const list = getCurrentLinkList();
+  const obj = type === "module"
+    ? { subject: subj, module: parseInt(document.getElementById("linkModSel").value, 10), topic: topic || title, title, url }
+    : { subject: subj, topic: topic || title, title, url, source: "Admin Added" };
+
+  const btn = document.getElementById("saveLinkBtn");
+  btn.disabled = true;
+  try {
+    if (editingLinkIdx >= 0) list[editingLinkIdx] = obj;
+    else list.push(obj);
+    showBox("linkLog", "Saving links-data.js to GitHub...");
+    await saveLinksFile(`${editingLinkIdx >= 0 ? "Edit" : "Add"} link for ${subj}: ${title}`);
+    showBox("linkLog", `✅ Saved! "${title}" is now live in links-data.js.`);
+    cancelLinkEdit();
+    renderLinksList();
+  } catch (err) {
+    showBox("linkLog", "❌ Error: " + err.message);
+  } finally { btn.disabled = false; }
+}
+
+async function deleteLink(idx) {
+  const list = getCurrentLinkList();
+  const item = list[idx];
+  if (!item || !confirm(`Delete link "${item.title}"?`)) return;
+  try {
+    list.splice(idx, 1);
+    showBox("linkLog", "Removing link from links-data.js...");
+    await saveLinksFile(`Delete link: ${item.title}`);
+    showBox("linkLog", "✅ Link deleted.");
+    renderLinksList();
+  } catch (err) { showBox("linkLog", "❌ Error: " + err.message); }
+}
+
+/* ==================== 3. REPO FILE MANAGER ==================== */
+function renderCrumbs() {
+  const parts = currentDir ? currentDir.split("/").filter(Boolean) : [];
+  let html = `<span class="crumb" onclick="loadRepoDir('')">🏠 root</span>`;
+  let acc = "";
+  for (const p of parts) {
+    acc = acc ? acc + "/" + p : p;
+    html += ` / <span class="crumb" onclick="loadRepoDir('${esc(acc)}')">${esc(p)}</span>`;
+  }
+  document.getElementById("fileCrumbs").innerHTML = html;
+}
+
+async function loadRepoDir(dirPath = "") {
+  currentDir = dirPath;
+  renderCrumbs();
+  const box = document.getElementById("repoFileList");
+  box.innerHTML = '<p class="hint">Loading folder...</p>';
+  try {
+    const { branch } = getCfg();
+    const apiPath = dirPath ? `/contents/${encPath(dirPath)}?ref=${encodeURIComponent(branch)}` : `/contents?ref=${encodeURIComponent(branch)}`;
+    const items = await ghFetch(apiPath);
+    if (!Array.isArray(items)) { box.innerHTML = '<p class="hint">Not a directory.</p>'; return; }
+    items.sort((a, b) => (a.type === b.type ? a.name.localeCompare(b.name) : a.type === "dir" ? -1 : 1));
+    box.innerHTML = items.map(it => {
+      if (it.type === "dir") {
+        return `
+          <div class="list-item">
+            <div class="list-item-main" style="cursor:pointer" onclick="loadRepoDir('${esc(it.path)}')">
+              <strong>📁 ${esc(it.name)}/</strong>
+              <small>Folder — tap to open</small>
+            </div>
+            <button class="btn-ghost btn-sm" onclick="loadRepoDir('${esc(it.path)}')">Open →</button>
+          </div>`;
+      }
+      const isText = /\.(html?|js|css|json|md|txt|xml|svg|toml|yml|yaml)$/i.test(it.name);
+      return `
+        <div class="list-item">
+          <div class="list-item-main">
+            <strong>📄 ${esc(it.name)}</strong>
+            <small>${fmtSize(it.size || 0).label} • ${esc(it.path)}</small>
+          </div>
+          <div class="list-acts">
+            ${isText ? `<button class="btn-ghost btn-sm" onclick="openFileEditor('${esc(it.path)}')">Edit</button>` : ""}
+            <button class="btn-danger" onclick="deleteRepoFile('${esc(it.path)}','${esc(it.sha)}')">Delete</button>
+          </div>
+        </div>`;
+    }).join("") || '<p class="hint">Folder is empty.</p>';
+  } catch (err) {
+    box.innerHTML = `<p class="hint err-text">${esc(err.message)}</p>`;
+  }
+}
+
+async function uploadRepoFiles() {
+  const files = Array.from(document.getElementById("repoUploadFiles").files || []);
+  if (!files.length) { showBox("fileLog", "Select at least one file to upload."); return; }
+  const btn = document.getElementById("repoUploadBtn");
+  btn.disabled = true;
+  document.getElementById("fileLog").textContent = "";
+  try {
+    const batch = [];
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      const targetPath = currentDir ? `${currentDir}/${f.name}` : f.name;
+      const buf = new Uint8Array(await f.arrayBuffer());
+      batch.push({ path: targetPath, base64: uint8ToBase64(buf) });
+    }
+    appendLog("fileLog", `Uploading ${batch.length} file(s) in 1 commit...`);
+    await commitBatchFiles(batch, `Upload ${batch.length} file(s) via Admin Panel`);
+    appendLog("fileLog", "✅ All files uploaded!");
+    document.getElementById("repoUploadFiles").value = "";
+    loadRepoDir(currentDir);
+  } catch (err) {
+    appendLog("fileLog", "❌ Error: " + err.message);
+  } finally { btn.disabled = false; }
+}
+
+async function openFileEditor(filePath) {
+  try {
+    showBox("fileLog", `Loading ${filePath}...`);
+    const info = await getFileInfo(filePath);
+    if (!info || !info.content) throw new Error("File is too large (>1 MB) for inline text edit or unreadable.");
+    document.getElementById("feHeading").textContent = "Edit File";
+    document.getElementById("fePath").value = filePath;
+    document.getElementById("feContent").value = base64ToUtf8(info.content);
+    document.getElementById("feMsg").value = `Edit ${filePath} via Admin Panel`;
+    document.getElementById("fileEditModal").classList.add("open");
+    document.getElementById("fileLog").style.display = "none";
+  } catch (err) { showBox("fileLog", "❌ " + err.message); }
+}
+
+function openNewFileEditor() {
+  const name = document.getElementById("newFileName").value.trim().replace(/^\/+/, "");
+  if (!name) { showBox("fileLog", "Enter a filename first (e.g. notes.txt)."); return; }
+  const fullPath = currentDir ? `${currentDir}/${name}` : name;
+  document.getElementById("feHeading").textContent = "Create New File";
+  document.getElementById("fePath").value = fullPath;
+  document.getElementById("feContent").value = "";
+  document.getElementById("feMsg").value = `Create ${fullPath} via Admin Panel`;
+  document.getElementById("fileEditModal").classList.add("open");
+}
+
+async function saveEditedFile() {
+  const path = document.getElementById("fePath").value.trim();
+  const content = document.getElementById("feContent").value;
+  const msg = document.getElementById("feMsg").value.trim() || `Update ${path}`;
+  const btn = document.getElementById("feSaveBtn");
+  btn.disabled = true;
+  try {
+    await putFile(path, utf8ToBase64(content), msg);
+    closeModal("fileEditModal");
+    showBox("fileLog", `✅ Saved ${path} to GitHub!`);
+    document.getElementById("newFileName").value = "";
+    loadRepoDir(currentDir);
+  } catch (err) { alert("Save failed: " + err.message); }
+  finally { btn.disabled = false; }
+}
+
+async function deleteRepoFile(filePath, sha) {
+  if (!confirm(`Permanently delete "${filePath}" from GitHub?`)) return;
+  try {
+    showBox("fileLog", `Deleting ${filePath}...`);
+    await deleteRepoFileApi(filePath, sha, `Delete ${filePath} via Admin Panel`);
+    showBox("fileLog", `✅ Deleted ${filePath}.`);
+    loadRepoDir(currentDir);
+  } catch (err) { showBox("fileLog", "❌ Delete failed: " + err.message); }
 }
 
 loadSavedCfg();
