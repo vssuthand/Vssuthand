@@ -312,5 +312,19 @@ const VSSUT_PYQ_PDFS = [
     "sizeKB": 328.1,
     "sizeLabel": "328 KB",
     "examScope": "Even Sem • Mid Sem (30 Marks)"
+  },
+  {
+    "id": "pdf-math1-odd-end",
+    "subject": "math1",
+    "sem": "odd",
+    "semLabel": "End Sem (50 Marks)",
+    "examType": "end",
+    "title": "Mathematics - I — End Sem (50 Marks)",
+    "filename": "Mathematics_I_Odd_Sem_END.pdf",
+    "relPath": "Odd_Sem/Mathematics_I_Odd_Sem_END.pdf",
+    "pages": 17,
+    "sizeKB": 1774,
+    "sizeLabel": "1.73 MB",
+    "examScope": "Odd Sem • End Sem (50 Marks)"
   }
 ];
