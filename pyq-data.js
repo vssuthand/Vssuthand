@@ -298,5 +298,19 @@ const VSSUT_PYQ_PDFS = [
     "sizeKB": 534.7,
     "sizeLabel": "535 KB",
     "examScope": "End Sem"
+  },
+  {
+    "id": "pdf-math1-even-mid",
+    "subject": "math1",
+    "sem": "even",
+    "semLabel": "Mid Sem (30 Marks)",
+    "examType": "mid",
+    "title": "Mathematics - I — Mid Sem (30 Marks)",
+    "filename": "Mathematics_I_Even_Sem_MID.pdf",
+    "relPath": "Even_Sem/Mathematics_I_Even_Sem_MID.pdf",
+    "pages": 3,
+    "sizeKB": 328.1,
+    "sizeLabel": "328 KB",
+    "examScope": "Even Sem • Mid Sem (30 Marks)"
   }
 ];
