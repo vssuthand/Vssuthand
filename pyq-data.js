@@ -11,7 +11,7 @@ const VSSUT_PYQ_PDFS = [
     "pages": 15,
     "sizeKB": 1139.3,
     "sizeLabel": "1.11 MB",
-    "examScope": "Odd Sem \u2022 Mid & End Sem"
+    "examScope": "Odd Sem • Mid & End Sem"
   },
   {
     "id": "pdf-bce-even",
@@ -24,7 +24,7 @@ const VSSUT_PYQ_PDFS = [
     "pages": 4,
     "sizeKB": 319.5,
     "sizeLabel": "320 KB",
-    "examScope": "Even Sem \u2022 Mid & End Sem"
+    "examScope": "Even Sem • Mid & End Sem"
   },
   {
     "id": "pdf-be-odd",
@@ -50,7 +50,7 @@ const VSSUT_PYQ_PDFS = [
     "pages": 6,
     "sizeKB": 628.1,
     "sizeLabel": "628 KB",
-    "examScope": "Even Sem \u2022 Mid & End Sem"
+    "examScope": "Even Sem • Mid & End Sem"
   },
   {
     "id": "pdf-bee-odd",
@@ -76,7 +76,7 @@ const VSSUT_PYQ_PDFS = [
     "pages": 10,
     "sizeKB": 771.5,
     "sizeLabel": "772 KB",
-    "examScope": "Even Sem \u2022 Mid & End Sem"
+    "examScope": "Even Sem • Mid & End Sem"
   },
   {
     "id": "pdf-bmp-odd",
@@ -89,7 +89,7 @@ const VSSUT_PYQ_PDFS = [
     "pages": 12,
     "sizeKB": 897.9,
     "sizeLabel": "898 KB",
-    "examScope": "Mid Sem \u2022 End Sem \u2022 2024-25"
+    "examScope": "Mid Sem • End Sem • 2024-25"
   },
   {
     "id": "pdf-bmp-even",
@@ -102,7 +102,7 @@ const VSSUT_PYQ_PDFS = [
     "pages": 9,
     "sizeKB": 668,
     "sizeLabel": "668 KB",
-    "examScope": "Mid Sem \u2022 2024-25"
+    "examScope": "Mid Sem • 2024-25"
   },
   {
     "id": "pdf-cds-odd",
@@ -115,7 +115,7 @@ const VSSUT_PYQ_PDFS = [
     "pages": 16,
     "sizeKB": 1251.2,
     "sizeLabel": "1.22 MB",
-    "examScope": "Mid Sem \u2022 End Sem \u2022 2024-25"
+    "examScope": "Mid Sem • End Sem • 2024-25"
   },
   {
     "id": "pdf-cds-even",
@@ -128,7 +128,7 @@ const VSSUT_PYQ_PDFS = [
     "pages": 11,
     "sizeKB": 876.1,
     "sizeLabel": "876 KB",
-    "examScope": "Mid Sem \u2022 2024-25"
+    "examScope": "Mid Sem • 2024-25"
   },
   {
     "id": "pdf-chemistry-odd",
@@ -141,7 +141,7 @@ const VSSUT_PYQ_PDFS = [
     "pages": 11,
     "sizeKB": 858.9,
     "sizeLabel": "859 KB",
-    "examScope": "Odd Sem \u2022 Mid & End Sem"
+    "examScope": "Odd Sem • Mid & End Sem"
   },
   {
     "id": "pdf-chemistry-even",
@@ -154,7 +154,7 @@ const VSSUT_PYQ_PDFS = [
     "pages": 8,
     "sizeKB": 893.4,
     "sizeLabel": "893 KB",
-    "examScope": "Even Sem \u2022 Mid & End Sem"
+    "examScope": "Even Sem • Mid & End Sem"
   },
   {
     "id": "pdf-chemistry-supp",
@@ -193,7 +193,7 @@ const VSSUT_PYQ_PDFS = [
     "pages": 8,
     "sizeKB": 625.5,
     "sizeLabel": "626 KB",
-    "examScope": "Even Sem \u2022 Mid & End Sem"
+    "examScope": "Even Sem • Mid & End Sem"
   },
   {
     "id": "pdf-math1-odd",
@@ -201,13 +201,13 @@ const VSSUT_PYQ_PDFS = [
     "sem": "odd",
     "semLabel": "All 21 Pages (Odd Sem)",
     "examType": "all",
-    "title": "Mathematics I \u2014 All 21 Pages (Mid + End Sem)",
+    "title": "Mathematics I — All 21 Pages (Mid + End Sem)",
     "filename": "Mathematics_I_Odd_Sem.pdf",
     "relPath": "Odd_Sem/Mathematics_I_Odd_Sem.pdf",
     "pages": 21,
     "sizeKB": 3655.9,
     "sizeLabel": "3.57 MB",
-    "examScope": "Odd Sem \u2022 All 21 Pages (30M Mid + 50M End)"
+    "examScope": "Odd Sem • All 21 Pages (30M Mid + 50M End)"
   },
   {
     "id": "pdf-math1-mid",
@@ -220,13 +220,13 @@ const VSSUT_PYQ_PDFS = [
       1,
       3
     ],
-    "title": "Mathematics I \u2014 Mid Sem (30 Marks)",
+    "title": "Mathematics I — Mid Sem (30 Marks)",
     "filename": "Mathematics_I_Mid_Sem_30_Marks.pdf",
     "relPath": "Odd_Sem/Mathematics_I_Mid_Sem_30_Marks.pdf",
     "pages": 2,
     "sizeKB": 515.5,
     "sizeLabel": "516 KB",
-    "examScope": "Mid Sem \u2022 30 Marks (2023-24 & 2024-25)"
+    "examScope": "Mid Sem • 30 Marks (2023-24 & 2024-25)"
   },
   {
     "id": "pdf-math1-end",
@@ -239,13 +239,13 @@ const VSSUT_PYQ_PDFS = [
       3,
       21
     ],
-    "title": "Mathematics I \u2014 End Sem (50 Marks)",
+    "title": "Mathematics I — End Sem (50 Marks)",
     "filename": "Mathematics_I_End_Sem_50_Marks.pdf",
     "relPath": "Odd_Sem/Mathematics_I_End_Sem_50_Marks.pdf",
     "pages": 18,
     "sizeKB": 3139.6,
     "sizeLabel": "3.07 MB",
-    "examScope": "End Sem \u2022 50 Marks (Set-21, BE-600, BE-1100, BE-1300)"
+    "examScope": "End Sem • 50 Marks (Set-21, BE-600, BE-1100, BE-1300)"
   },
   {
     "id": "pdf-math2-even",
@@ -258,7 +258,7 @@ const VSSUT_PYQ_PDFS = [
     "pages": 11,
     "sizeKB": 972.5,
     "sizeLabel": "972 KB",
-    "examScope": "Mid Sem \u2022 2024-25"
+    "examScope": "Mid Sem • 2024-25"
   },
   {
     "id": "pdf-physics-odd",
@@ -284,7 +284,7 @@ const VSSUT_PYQ_PDFS = [
     "pages": 10,
     "sizeKB": 885.8,
     "sizeLabel": "886 KB",
-    "examScope": "Even Sem \u2022 Mid & End Sem"
+    "examScope": "Even Sem • Mid & End Sem"
   },
   {
     "id": "pdf-uhv-odd",
@@ -305,13 +305,13 @@ const VSSUT_PYQ_PDFS = [
     "sem": "odd",
     "semLabel": "End Sem (50 Marks)",
     "examType": "end",
-    "title": "Engineering Mechanics \u2014 End Sem (50 Marks)",
+    "title": "Engineering Mechanics — End Sem (50 Marks)",
     "filename": "Mathematics_I_Odd_Sem_END.pdf",
     "relPath": "Odd_Sem/Mathematics_I_Odd_Sem_END.pdf",
     "pages": 17,
     "sizeKB": 1774,
     "sizeLabel": "1.73 MB",
-    "examScope": "Odd Sem \u2022 End Sem (50 Marks)"
+    "examScope": "Odd Sem • End Sem (50 Marks)"
   },
   {
     "id": "pdf-math1-even-mid",
@@ -319,12 +319,26 @@ const VSSUT_PYQ_PDFS = [
     "sem": "odd",
     "semLabel": "Mid Sem (30 Marks)",
     "examType": "mid",
-    "title": "Engineering Mechanics \u2014 Mid Sem (30 Marks)",
+    "title": "Engineering Mechanics — Mid Sem (30 Marks)",
     "filename": "Mathematics_I_Even_Sem_MID.pdf",
     "relPath": "Even_Sem/Mathematics_I_Even_Sem_MID.pdf",
     "pages": 3,
     "sizeKB": 328.1,
     "sizeLabel": "328 KB",
-    "examScope": "Odd Sem \u2022 Mid Sem (30 Marks)"
+    "examScope": "Odd Sem • Mid Sem (30 Marks)"
+  },
+  {
+    "id": "pdf-math1-odd-mid",
+    "subject": "math1",
+    "sem": "odd",
+    "semLabel": "Mid Sem (30 Marks)",
+    "examType": "mid",
+    "title": "Mathematics - I — Mid Sem (30 Marks)",
+    "filename": "Mathematics_I_Odd_Sem_MID.pdf",
+    "relPath": "Odd_Sem/Mathematics_I_Odd_Sem_MID.pdf",
+    "pages": 14,
+    "sizeKB": 1036.6,
+    "sizeLabel": "1.01 MB",
+    "examScope": "Odd Sem • Mid Sem (30 Marks)"
   }
 ];
