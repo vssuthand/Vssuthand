@@ -1,4 +1,4 @@
-// Managed via VSSUTHAND Admin Panel
+// Managed via VSSUTHAND Admin Panel — do not embed base64 here
 const VSSUT_PYQ_PDFS = [
   {
     "id": "pdf-bce-odd",
@@ -100,7 +100,7 @@ const VSSUT_PYQ_PDFS = [
     "filename": "Basic_Manufacturing_Processes_Even_Sem.pdf",
     "relPath": "Even_Sem/Basic_Manufacturing_Processes_Even_Sem.pdf",
     "pages": 9,
-    "sizeKB": 668.0,
+    "sizeKB": 668,
     "sizeLabel": "668 KB",
     "examScope": "Mid Sem • 2024-25"
   },
@@ -216,7 +216,10 @@ const VSSUT_PYQ_PDFS = [
     "semLabel": "Mid Sem (30 Marks)",
     "examType": "mid",
     "sourceId": "pdf-math1-odd",
-    "pageRange": [1, 3],
+    "pageRange": [
+      1,
+      3
+    ],
     "title": "Mathematics I — Mid Sem (30 Marks)",
     "filename": "Mathematics_I_Mid_Sem_30_Marks.pdf",
     "relPath": "Odd_Sem/Mathematics_I_Mid_Sem_30_Marks.pdf",
@@ -232,7 +235,10 @@ const VSSUT_PYQ_PDFS = [
     "semLabel": "End Sem (50 Marks)",
     "examType": "end",
     "sourceId": "pdf-math1-odd",
-    "pageRange": [3, 21],
+    "pageRange": [
+      3,
+      21
+    ],
     "title": "Mathematics I — End Sem (50 Marks)",
     "filename": "Mathematics_I_End_Sem_50_Marks.pdf",
     "relPath": "Odd_Sem/Mathematics_I_End_Sem_50_Marks.pdf",
@@ -253,19 +259,6 @@ const VSSUT_PYQ_PDFS = [
     "sizeKB": 972.5,
     "sizeLabel": "972 KB",
     "examScope": "Mid Sem • 2024-25"
-  },
-  {
-    "id": "pdf-mechanics-odd",
-    "subject": "mechanics",
-    "sem": "odd",
-    "semLabel": "Odd Sem",
-    "title": "Engineering Mechanics (Odd Sem)",
-    "filename": "Engineering_Mechanics_Odd_Sem.pdf",
-    "relPath": "Odd_Sem/Engineering_Mechanics_Odd_Sem.pdf",
-    "pages": 14,
-    "sizeKB": 1020.0,
-    "sizeLabel": "1020 KB",
-    "examScope": "End Sem"
   },
   {
     "id": "pdf-mechanics-even",
