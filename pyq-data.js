@@ -326,19 +326,5 @@ const VSSUT_PYQ_PDFS = [
     "sizeKB": 328.1,
     "sizeLabel": "328 KB",
     "examScope": "Odd Sem • Mid Sem (30 Marks)"
-  },
-  {
-    "id": "pdf-math1-odd-mid",
-    "subject": "math1",
-    "sem": "odd",
-    "semLabel": "Mid Sem (30 Marks)",
-    "examType": "mid",
-    "title": "Mathematics - I — Mid Sem (30 Marks)",
-    "filename": "Mathematics_I_Odd_Sem_MID.pdf",
-    "relPath": "Odd_Sem/Mathematics_I_Odd_Sem_MID.pdf",
-    "pages": 14,
-    "sizeKB": 1036.6,
-    "sizeLabel": "1.01 MB",
-    "examScope": "Odd Sem • Mid Sem (30 Marks)"
   }
 ];
