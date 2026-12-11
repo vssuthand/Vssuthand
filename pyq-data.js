@@ -1,4 +1,4 @@
-// Managed via VSSUTHAND Admin Panel — do not embed base64 here
+// Managed via VSSUTHAND Admin Panel
 const VSSUT_PYQ_PDFS = [
   {
     "id": "pdf-bce-odd",
