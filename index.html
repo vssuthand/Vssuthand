@@ -2056,8 +2056,10 @@ a { color: inherit; text-decoration: none; }
 
 <script type="application/json" id="embedded-pyq-pages">{}</script>
 
-<script src="pyq-data.js"></script>
-<script src="links-data.js"></script>
+<script>
+  document.write('<script src="pyq-data.js?v=' + Math.floor(Date.now()/60000) + '"><\/script>');
+  document.write('<script src="links-data.js?v=' + Math.floor(Date.now()/60000) + '"><\/script>');
+</script>
 <script>
 // VSSUTHAND — Official 5-Module Syllabus & Direct YouTube Links (All 12 First-Year Subjects)
 // Edit this file anytime on GitHub to update syllabus topics, revision notes, or YouTube URLs.
