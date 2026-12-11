@@ -261,19 +261,6 @@ const VSSUT_PYQ_PDFS = [
     "examScope": "Mid Sem • 2024-25"
   },
   {
-    "id": "pdf-mechanics-even",
-    "subject": "mechanics",
-    "sem": "even",
-    "semLabel": "Even Sem",
-    "title": "Engineering Mechanics (Even Sem)",
-    "filename": "Engineering_Mechanics_Even_Sem.pdf",
-    "relPath": "Even_Sem/Engineering_Mechanics_Even_Sem.pdf",
-    "pages": 7,
-    "sizeKB": 756.2,
-    "sizeLabel": "756 KB",
-    "examScope": "Even Sem • Mid & End Sem"
-  },
-  {
     "id": "pdf-physics-odd",
     "subject": "physics",
     "sem": "odd",
